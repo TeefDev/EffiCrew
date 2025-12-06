@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل البيانات</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- مكتبة Chart.js -->
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <img src="logo.png" alt="شعار الموقع" class="logo">
+            <h1>تحليل البيانات</h1>
+        </div>
+    </header>
+
+    <!-- محتوى الصفحة -->
+    <main class="charts-container">
+        <!-- مخطط دائري -->
+        <section class="chart-section">
+            <h2>توزيع القوى العاملة</h2>
+            <canvas id="pieChart"></canvas>
+        </section>
+
+        <!-- مخطط شريطي -->
+        <section class="chart-section">
+            <h2>الكفاءة التشغيلية</h2>
+            <canvas id="barChart"></canvas>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2024 - تحليل البيانات</p>
+    </footer>
+
+    <!-- سكربت لتوليد الرسوم البيانية -->
+    <script>
+        // بيانات المخطط الدائري
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['الموارد البشرية', 'المالية', 'التسويق', 'الإدارة العامة'],
+                datasets: [{
+                    data: [50, 30, 15, 5],
+                    backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0']
+                }]
+            }
+        });
+
+    // بيانات المخطط الشريطي
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+    type: 'bar',
+    data: {
+        labels: ['الموارد البشرية', 'المالية', 'التسويق', 'الإدارة العامة'],
+        datasets: [{
+            label: 'نسبة الكفاءة التشغيلية',
+            data: [85, 70, 90, 65],
+            backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0'] // ألوان الأعمدة
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white' // تغيير لون النصوص في الوسم (Legend) إلى الأبيض
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: 'white' // تغيير لون النصوص على محور X إلى الأبيض
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // تغيير لون خطوط الشبكة لمحور X إلى أبيض شفاف
+                }
+            },
+            y: {
+                ticks: {
+                    color: 'white' // تغيير لون النصوص على محور Y إلى الأبيض
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // تغيير لون خطوط الشبكة لمحور Y إلى أبيض شفاف
+                }
+            }
+        },
+        responsive: true // ضمان استجابة المخطط لجميع الشاشات
+    }
+});
+    </script>
+
+</body>
+</html>

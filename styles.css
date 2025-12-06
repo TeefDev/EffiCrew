@@ -1,0 +1,427 @@
+/* إعدادات عامة */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #004AAD;
+    color: #5CE1E6;
+}
+
+
+/* الهيدر */
+header {
+    position: relative; /* يسمح للشعار والبحث بالتحكم بموقعهم */
+    background-color: #004AAD; /* لون الهيدر */
+    height: 100px; /* ارتفاع الهيدر */
+    display: flex; /* لإدارة توزيع العنوان */
+    align-items: center; /* لتوسيط العنوان عمودياً */
+    justify-content: center; /* لتوسيط العنوان أفقياً */
+    padding: 0 20px; /* مسافة داخلية */
+}
+
+/* الشعار */
+.logo {
+    position: absolute; /* يسمح للشعار بالتحكم بموقعه */
+    top: 10px; /* يضع الشعار في أعلى الهيدر */
+    right: 20px; /* يضع الشعار في أقصى اليمين */
+    width: 60px; /* حجم الشعار */
+    height: auto;
+}
+
+.search-bar {
+    position: absolute; /* يسمح بالتحكم بموقع البحث */
+    top: 10px; /* يضع البحث في أعلى الهيدر */
+    left: 20px; /* يضع البحث في أقصى اليسار */
+    padding: 5px 10px; /* تقليل المسافة الداخلية لارتفاع أصغر */
+    border-radius: 15px; /* يجعل الزوايا مستديرة */
+    border: none; /* إزالة الحواف الافتراضية */
+    outline: none;
+    width: 150px; /* عرض شريط البحث (أصغر من السابق) */
+    font-size: 0.9rem; /* حجم خط أصغر */
+}
+
+/* العنوان */
+.header-title {
+    font-size: 2rem; /* حجم النص */
+    color: #fff; /* لون النص */
+    margin: 0; /* إزالة أي مسافات إضافية */
+    text-align: center; /* محاذاة النص داخل العنصر */
+}
+
+/* الشريط الجانبي */
+.sidebar {
+    position: fixed;
+    top: 100px;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #003366;
+    padding: 20px;
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 20px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #5CE1E6;
+    font-weight: bold;
+    font-size: 1rem;
+    display: block;
+    padding: 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: #5CE1E6;
+    color: #004AAD;
+}
+
+/* لوحة التحكم */
+.dashboard {
+    margin-left: 250px;
+    padding: 20px;
+}
+
+.chart-section {
+    margin-bottom: 30px;
+}
+
+.charts {
+    display: flex;
+    gap: 20px;
+}
+
+.chart {
+    background-color: #5CE1E6;
+    color: #004AAD;
+    border-radius: 10px;
+    padding: 20px;
+    flex: 1;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.chart-placeholder {
+    background-color: #004AAD;
+    color: #5CE1E6;
+    padding: 40px;
+    margin-top: 15px;
+    border-radius: 5px;
+    font-size: 1.2rem;
+}
+
+/* قسم الإحصائيات الرئيسية */
+.stats {
+    margin: 40px auto; /* توسيط القسم */
+    text-align: center; /* يجعل النصوص في منتصف العناصر */
+    padding: 20px; /* مسافة داخلية */
+    background-color: #003366; /* خلفية مميزة */
+    color: white; /* لون النص */
+    border-radius: 10px; /* زوايا مستديرة */
+    width: 80%; /* عرض مناسب */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* ظل خفيف */
+}
+
+.stats-title {
+    font-size: 1.8rem; /* حجم العنوان */
+    margin-bottom: 20px; /* مسافة تحت العنوان */
+}
+
+.stats-container {
+    display: flex; /* استخدام نظام المرونة */
+    justify-content: space-around; /* توزيع العناصر بالتساوي */
+    align-items: center; /* توسيط العناصر عمودياً */
+    gap: 20px; /* مسافة بين العناصر */
+    flex-wrap: wrap; /* السماح بالانتقال إلى السطر التالي إذا لزم الأمر */
+}
+
+.stat-item {
+    background-color: #004AAD; /* خلفية لكل عنصر */
+    color: #5CE1E6; /* لون النص */
+    padding: 15px 20px; /* مسافة داخلية */
+    border-radius: 10px; /* زوايا مستديرة */
+    width: 200px; /* عرض ثابت لكل عنصر */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* ظل خفيف */
+    text-align: center; /* محاذاة النصوص للمنتصف */
+}
+
+.stat-item h3 {
+    font-size: 1.2rem; /* حجم عنوان الإحصائية */
+    margin-bottom: 10px; /* مسافة تحت العنوان */
+}
+
+.stat-item p {
+    font-size: 1.5rem; /* حجم القيمة */
+    font-weight: bold; /* إبراز القيمة */
+    margin: 0;
+}
+/* وصف الصفحة */
+.description p {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #5CE1E6;
+}
+
+/* الجدول */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: center;
+    color: #004AAD;
+    background-color: #5CE1E6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: #004AAD;
+    color: #FFF;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #004AAD;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #E0F7FA;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #B2EBF2;
+}
+/* وصف الصفحة */
+.description p {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #5CE1E6;
+}
+
+/* الجدول */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: center;
+    color: #004AAD;
+    background-color: #5CE1E6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: #004AAD;
+    color: #FFF;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #004AAD;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #E0F7FA;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #B2EBF2;
+}
+
+/* قسم التوصيات */
+.recommendations {
+    margin: 40px auto;
+    padding: 25px;
+    background-color: #f0f8ff; /* لون خلفية فاتح (أزرق خفيف جدًا) */
+    color: #004AAD; /* لون النص */
+    border-radius: 12px; /* زوايا مستديرة بشكل أكبر */
+    width: 80%;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* ظل خفيف أنيق */
+    border: 3px solid #5CE1E6; /* إطار مميز باللون الجديد */
+}
+
+.recommendations-title {
+    font-size: 2rem; /* حجم العنوان */
+    margin-bottom: 20px;
+    text-align: center;
+    color: #004AAD; /* لون العنوان */
+    font-weight: bold; /* خط عريض */
+    text-transform: uppercase; /* الأحرف كبيرة */
+    border-bottom: 2px solid #5CE1E6; /* خط أسفل العنوان */
+    display: inline-block; /* لتحديد الخط فقط تحت النص */
+    padding-bottom: 5px;
+}
+
+.recommendations-description {
+    font-size: 1.3rem; /* حجم النص */
+    margin-bottom: 30px;
+    text-align: center;
+    color: #003366; /* لون النص */
+    font-style: italic; /* خط مائل */
+    background: linear-gradient(to right, #5CE1E6, #f0f8ff); /* خلفية متدرجة */
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.recommendation-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px; /* مسافة بين العناصر */
+    justify-content: center;
+}
+
+.recommendation-item {
+    background-color: #004AAD; /* لون خلفية التوصية */
+    color: #ffffff; /* لون النص داخل التوصية */
+    padding: 20px;
+    border-radius: 12px;
+    width: 260px; /* عرض أكبر قليلاً */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); /* ظل مميز */
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* تأثير عند التمرير */
+    border: 2px solid #5CE1E6; /* إطار مميز باللون الجديد */
+}
+
+.recommendation-item:hover {
+    transform: scale(1.05); /* تكبير العنصر عند التمرير */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* زيادة الظل */
+    background-color: #5CE1E6; /* تغيير لون الخلفية عند التمرير */
+    color: #004AAD; /* تغيير لون النص عند التمرير */
+}
+
+.recommendation-item h3 {
+    font-size: 1.4rem; /* حجم عنوان التوصية */
+    margin-bottom: 12px;
+    color: #5CE1E6; /* لون مميز للعنوان */
+    font-weight: bold;
+}
+
+.recommendation-item p {
+    font-size: 1.1rem; /* حجم النص */
+    line-height: 1.6;
+    color: #e0eaf6; /* لون أفتح للنص */
+}
+/* قسم التقييم الدوري */
+.evaluation {
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #003366;
+    color: #5CE1E6;
+    border-radius: 10px;
+    width: 80%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.evaluation-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.evaluation-description {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* جدول التقييم */
+table {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: center;
+    color: #004AAD;
+    background-color: #5CE1E6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: #004AAD;
+    color: #FFF;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #004AAD;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #E0F7FA;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #B2EBF2;
+}
+/* قسم التنبؤ بالاحتياجات */
+.forecast {
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #003366;
+    color: #5CE1E6;
+    border-radius: 10px;
+    width: 80%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.forecast-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.forecast-description {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* جدول التنبؤات */
+table {
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    text-align: center;
+    color: #004AAD;
+    background-color: #5CE1E6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table thead {
+    background-color: #004AAD;
+    color: #FFF;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid #004AAD;
+}
+
+table tbody tr:nth-child(odd) {
+    background-color: #E0F7FA;
+}
+
+table tbody tr:nth-child(even) {
+    background-color: #B2EBF2;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #5CE1E6;
+    color: #004AAD;
+    margin-top: 30px;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.2);
+}

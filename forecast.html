@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التنبؤ بالاحتياجات</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- تحميل مكتبة Chart.js -->
+</head>
+<body>
+
+    <!-- محتوى صفحة التنبؤ بالاحتياجات -->
+    <section class="forecast">
+        <h2 class="forecast-title">التنبؤ بالاحتياجات</h2>
+        <p class="forecast-description">
+            تساعد هذه الصفحة في التنبؤ باحتياجات القوى العاملة المستقبلية بناءً على البيانات الحالية والتحليلات الذكية.
+        </p>
+
+        <!-- الرسم البياني -->
+        <div class="chart-container" style="width: 80%; margin: 20px auto;">
+            <canvas id="forecastChart"></canvas>
+        </div>
+
+        <!-- جدول التنبؤات -->
+        <div class="forecast-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم القسم</th>
+                        <th>عدد الموظفين المطلوب</th>
+                        <th>المهارات المطلوبة</th>
+                        <th>التاريخ المتوقع</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>تقنية المعلومات</td>
+                        <td>5</td>
+                        <td>برمجة، تحليل بيانات</td>
+                        <td>2024-03-15</td>
+                    </tr>
+                    <tr>
+                        <td>المبيعات</td>
+                        <td>3</td>
+                        <td>إدارة علاقات العملاء</td>
+                        <td>2024-04-01</td>
+                    </tr>
+                    <tr>
+                        <td>التسويق</td>
+                        <td>4</td>
+                        <td>تحليل السوق، تصميم جرافيك</td>
+                        <td>2024-05-10</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2024 - نظام تحليل القوى العاملة الذكي</p>
+    </footer>
+
+    <!-- JavaScript للرسم البياني -->
+    <script>
+const ctx = document.getElementById('forecastChart').getContext('2d');
+const forecastChart = new Chart(ctx, {
+    type: 'bar', // نوع الرسم البياني: أعمدة
+    data: {
+        labels: ['تقنية المعلومات', 'المبيعات', 'التسويق'], // أسماء الأقسام
+        datasets: [{
+            label: 'عدد الموظفين المطلوب',
+            data: [5, 3, 4], // القيم لكل قسم
+            backgroundColor: [
+                'rgba(75, 192, 192, 0.2)', // لون عمود 1
+                'rgba(255, 99, 132, 0.2)', // لون عمود 2
+                'rgba(54, 162, 235, 0.2)'  // لون عمود 3
+            ],
+            borderColor: [
+                'rgba(75, 192, 192, 1)',
+                'rgba(255, 99, 132, 1)',
+                'rgba(54, 162, 235, 1)'
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true,
+                position: 'top',
+                labels: {
+                    color: 'white' // لون النصوص في الوسم (Legend)
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: 'white' // لون النصوص على محور X
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // لون خطوط الشبكة لمحور X
+                }
+            },
+            y: {
+                ticks: {
+                    color: 'white' // لون النصوص على محور Y
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // لون خطوط الشبكة لمحور Y
+                }
+            }
+        }
+    }
+});
+    </script>
+</body>
+</html>

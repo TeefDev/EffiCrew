@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توزيع القوى العاملة</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- مكتبة Chart.js -->
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <img src="logo.png" alt="شعار الموقع" class="logo">
+            <h1>توزيع القوى العاملة</h1>
+        </div>
+    </header>
+
+    <!-- المحتوى -->
+    <main class="charts-container">
+        <!-- وصف الصفحة -->
+        <section class="description">
+            <p>هذه الصفحة تعرض توزيع القوى العاملة بين الأقسام المختلفة باستخدام مخطط دائري.</p>
+        </section>
+
+        <!-- المخطط الدائري -->
+        <section class="chart-section">
+            <h2>مخطط دائري</h2>
+            <canvas id="pieChart"></canvas>
+        </section>
+
+        <!-- جدول البيانات -->
+        <section class="table-section">
+            <h2>تفاصيل توزيع القوى العاملة</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>القسم</th>
+                        <th>عدد الموظفين</th>
+                        <th>النسبة المئوية</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الموارد البشرية</td>
+                        <td>50</td>
+                        <td>50%</td>
+                    </tr>
+                    <tr>
+                        <td>المالية</td>
+                        <td>30</td>
+                        <td>30%</td>
+                    </tr>
+                    <tr>
+                        <td>التسويق</td>
+                        <td>15</td>
+                        <td>15%</td>
+                    </tr>
+                    <tr>
+                        <td>الإدارة العامة</td>
+                        <td>5</td>
+                        <td>5%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- سكربت المخطط الدائري -->
+    <script>
+   // بيانات المخطط الدائري
+const pieCtx = document.getElementById('pieChart').getContext('2d');
+new Chart(pieCtx, {
+    type: 'pie',
+    data: {
+        labels: ['الموارد البشرية', 'المالية', 'التسويق', 'الإدارة العامة'],
+        datasets: [{
+            data: [50, 30, 15, 5],
+            backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0'] // ألوان كل قسم
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white' // تغيير لون النصوص الخاصة بالوسم إلى الأبيض
+                }
+            }
+        }
+    }
+});
+    </script>
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2024 - توزيع القوى العاملة</p>
+    </footer>
+
+</body>
+</html>

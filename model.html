@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحليل القوى العاملة</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <h1>نظام تحليل القوى العاملة</h1>
+    <form action="analyze.php" method="POST">
+        <label for="department">اختر القسم:</label>
+        <select name="department" id="department">
+            <!-- سيتم جلب الأقسام ديناميكيًا من قاعدة البيانات -->
+            <?php include 'fetch_departments.php'; ?>
+        </select>
+        <label for="job">اختر الوظيفة:</label>
+        <select name="job" id="job">
+            <!-- سيتم جلب الوظائف ديناميكيًا من قاعدة البيانات -->
+            <?php include 'fetch_jobs.php'; ?>
+        </select>
+        <button type="submit">تحليل</button>
+    </form>
+</body>
+</html>

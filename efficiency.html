@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الكفاءة التشغيلية</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- مكتبة Chart.js -->
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-container">
+            <img src="logo.png" alt="شعار الموقع" class="logo">
+            <h1>الكفاءة التشغيلية</h1>
+        </div>
+    </header>
+
+    <!-- المحتوى -->
+    <main class="charts-container">
+        <!-- وصف الصفحة -->
+        <section class="description">
+            <p>هذه الصفحة تعرض الكفاءة التشغيلية للإدارات المختلفة باستخدام مخطط شريطي وجداول تفصيلية.</p>
+        </section>
+
+        <!-- المخطط الشريطي -->
+        <section class="chart-section">
+            <h2>مخطط شريطي</h2>
+            <canvas id="barChart"></canvas>
+        </section>
+
+        <!-- جدول البيانات -->
+        <section class="table-section">
+            <h2>تفاصيل الكفاءة التشغيلية</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>الإدارة</th>
+                        <th>نسبة الكفاءة</th>
+                        <th>عدد المهام المنجزة</th>
+                        <th>عدد الموظفين</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>الموارد البشرية</td>
+                        <td>85%</td>
+                        <td>120</td>
+                        <td>50</td>
+                    </tr>
+                    <tr>
+                        <td>المالية</td>
+                        <td>70%</td>
+                        <td>95</td>
+                        <td>45</td>
+                    </tr>
+                    <tr>
+                        <td>التسويق</td>
+                        <td>90%</td>
+                        <td>140</td>
+                        <td>60</td>
+                    </tr>
+                    <tr>
+                        <td>الإدارة العام</td>
+                        <td>65%</td>
+                        <td>80</td>
+                        <td>40</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- الفوتر -->
+    <footer>
+        <p>© 2024 - الكفاءة التشغيلية</p>
+    </footer>
+
+    <!-- سكربت المخطط الشريطي -->
+    <script>
+   // بيانات المخطط الشريطي
+const barCtx = document.getElementById('barChart').getContext('2d');
+new Chart(barCtx, {
+    type: 'bar',
+    data: {
+        labels: ['الموارد البشرية', 'المالية', 'التسويق', 'الإدارة العامة'],
+        datasets: [{
+            label: 'نسبة الكفاءة التشغيلية',
+            data: [85, 70, 90, 65],
+            backgroundColor: ['#36A2EB', '#FF6384', '#FFCE56', '#4BC0C0'] // ألوان الأعمدة
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white' // تغيير لون النصوص في الوسم (Legend) إلى الأبيض
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: {
+                    color: 'white' // تغيير لون النصوص على محور X إلى الأبيض
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // تغيير لون خطوط الشبكة لمحور X إلى أبيض شفاف
+                }
+            },
+            y: {
+                ticks: {
+                    color: 'white' // تغيير لون النصوص على محور Y إلى الأبيض
+                },
+                grid: {
+                    color: 'rgba(255, 255, 255, 0.2)' // تغيير لون خطوط الشبكة لمحور Y إلى أبيض شفاف
+                }
+            }
+        },
+        responsive: true // ضمان استجابة المخطط لجميع الشاشات
+    }
+});
+    </script>
+
+</body>
+</html>
